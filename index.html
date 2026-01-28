@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Archiline | Modern Architectural Design Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-primary: #1a1a1a;
+            --color-secondary: #333;
+            --color-accent: #8c6d46;
+            --color-light: #ffffff;
+            --color-gray: #f5f5f5;
+            --color-muted: #e0e0e0;
+            --font-sans: 'Inter', sans-serif;
+            --font-serif: 'Playfair Display', serif;
+            --max-width: 1200px;
+            --spacing: 24px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            color: var(--color-primary);
+            line-height: 1.2;
+            background-color: var(--color-light);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: var(--font-serif);
+            font-weight: 600;
+            line-height: 1.2;
+            margin-bottom: var(--spacing);
+        }
+
+        p {
+            margin-bottom: var(--spacing);
+        }
+
+        .container {
+            width: 90%;
+            max-width: var(--max-width);
+            margin: 0 auto;
+        }
+
+        /* Header Styles */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: transparent;
+            transition: all 0.3s ease;
+            z-index: 1000;
+            padding: 2px 0;
+        }
+
+        .header.scrolled {
+            background: var(--color-light);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            padding: 15px 0;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            text-decoration: none;
+        }
+
+        .logo img {
+            height: 40px;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-menu li {
+            margin-left: 40px;
+        }
+
+        .nav-menu a {
+            color: var(--color-light);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 16px;
+            transition: color 0.3s;
+        }
+
+        .header.scrolled .nav-menu a {
+            color: var(--color-primary);
+        }
+
+        .nav-menu a:hover {
+            color: var(--color-accent);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--color-light);
+        }
+
+        .header.scrolled .mobile-menu-btn {
+            color: var(--color-primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .hero-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://i.postimg.cc/pTgRrJ9y/multi-unit-design-image-1.jpg') center/cover no-repeat;
+            z-index: -1;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.4);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: var(--max-width);
+            width: 90%;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .hero-text {
+            color: var(--color-light);
+            max-width: 600px;
+        }
+
+        .hero-text h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            color: var(--color-light);
+        }
+
+        .hero-text p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .contact-form {
+            background: var(--color-light);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 8px 8px;
+            border: 1px solid var(--color-muted);
+            border-radius: 4px;
+            font-family: var(--font-sans);
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        .form-control:focus {
+            border-color: var(--color-accent);
+            outline: none;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 30px;
+            background: var(--color-accent);
+            color: var(--color-light);
+            border: none;
+            border-radius: 4px;
+            font-family: var(--font-sans);
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background 0.3s, transform 0.2s;
+        }
+
+        .btn:hover {
+            background: #7a5c3a;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--color-light);
+            color: var(--color-light);
+            margin-top: 15px;
+        }
+
+        .btn-outline:hover {
+            background: var(--color-light);
+            color: var(--color-accent);
+        }
+
+        /* Sections Common */
+        section {
+            padding: 100px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            color: var(--color-primary);
+            position: relative;
+            display: inline-block;
+            padding-bottom: 15px;
+        }
+
+        .section-header h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: var(--color-accent);
+        }
+
+        /* Services Section */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: var(--color-light);
+            padding: 40px 30px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+
+        .service-icon {
+            font-size: 50px;
+            margin-bottom: 20px;
+            color: var(--color-accent);
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        /* Projects Section */
+        .projects-filter {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .filter-btn {
+            background: transparent;
+            border: 1px solid var(--color-muted);
+            padding: 10px 25px;
+            margin: 0 5px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: var(--font-sans);
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--color-accent);
+            color: var(--color-light);
+            border-color: var(--color-accent);
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .project-card {
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            position: relative;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .project-img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .project-card:hover .project-img {
+            transform: scale(1.05);
+        }
+
+        .project-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(26, 26, 26, 0.9);
+            padding: 20px;
+            color: var(--color-light);
+        }
+
+        .project-overlay h3 {
+            color: var(--color-light);
+            margin-bottom: 5px;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: var(--color-primary);
+            color: var(--color-light);
+            text-align: center;
+            padding: 80px 0;
+        }
+
+        .cta-section h2 {
+            color: var(--color-light);
+            margin-bottom: 30px;
+            font-size: 2.2rem;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--color-primary);
+            color: var(--color-light);
+            padding: 60px 0 30px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h3 {
+            color: var(--color-light);
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: var(--color-muted);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--color-light);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 14px;
+            color: var(--color-muted);
+        }
+
+        .copyright {
+            color: var(--color-light);
+            font-weight: 500;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .hero-text {
+                max-width: 100%;
+                margin: 0 auto 40px;
+            }
+            
+            .contact-form {
+                max-width: 600px;
+                margin: 0 auto;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+            
+            .section-header h2 {
+                font-size: 2rem;
+            }
+            
+            :root {
+                --spacing: 15px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            section {
+                padding: 60px 0;
+            }
+            
+            .hero-text h1 {
+                font-size: 2rem;
+            }
+            
+            .contact-form {
+                padding: 30px 20px;
+            }
+            
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-container">
+            <a href="#" class="logo">
+                <img src="https://i.postimg.cc/59Rfk1nS/Archiline-LOGO-black-removebg-preview-(1).png" style="height:45px; width:115px;" alt="Archiline Logo">
+            </a>
+            <ul class="nav-menu">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#blog">Blog</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <button class="mobile-menu-btn">☰</button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-image"></div>
+        <div class="hero-overlay"></div>
+        <div class="container hero-content">
+            <div class="hero-text">
+                <h1>Crafting Spaces That Inspire</h1>
+                <p>Archiline is an award-winning architectural studio specializing in residential and commercial design. We create timeless environments that harmonize form, function, and nature.</p>
+                <a href="#contact" class="btn">Start Your Project</a>
+            </div>
+            <div class="contact-form" style="height:562px; width:550px;background-color: #d2c7c780;">
+
+          <!--   <div class="contact-form" > -->
+                <h2>Get In Touch</h2>
+                <p>Ready to transform your space? Share your vision with us.</p>
+                <form id="hero-form">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Project Details</label>
+                        <textarea id="message" class="form-control" rows="4" required></textarea>
+                    </div>
+                    <button type="submit" class="btn">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services">
+        <div class="container">
+            <div class="section-header">
+                <h2>Our Services</h2>
+                <p>We provide comprehensive architectural solutions tailored to your unique needs</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">🏠</div>
+                    <h3>Residential Design</h3>
+                    <p>Custom homes that reflect your lifestyle and harmonize with their environment while maximizing comfort and functionality.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🏢</div>
+                    <h3>Commercial Spaces</h3>
+                    <p>Innovative commercial designs that enhance productivity, create memorable experiences, and establish your brand identity.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">✏️</div>
+                    <h3>Renovations</h3>
+                    <p>Transformative renovation services that modernize existing spaces while preserving character and adding value.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>Ready to Transform Your Space?</h2>
+            <p>Let's create an environment that reflects your vision and elevates your everyday life.</p>
+            <a href="#contact" class="btn">Contact Us Today</a>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+        <div class="container">
+            <div class="section-header">
+                <h2>Featured Projects</h2>
+                <p>Explore our portfolio of innovative designs and transformative spaces</p>
+            </div>
+            
+            <div class="projects-filter">
+                <button class="filter-btn active" data-filter="all">All Projects</button>
+                <button class="filter-btn" data-filter="residential">Residential</button>
+                <button class="filter-btn" data-filter="multi-unit">Multi-Unit</button>
+                <button class="filter-btn" data-filter="dual">Dual Occupancy</button>
+            </div>
+            
+            <div class="projects-grid">
+                <div class="project-card" data-category="multi-unit">
+                    <img src="https://i.postimg.cc/pTgRrJ9y/multi-unit-design-image-1.jpg" alt="Modern Multi-Unit Complex" class="project-img">
+                    <div class="project-overlay">
+                        <h3>Urban Residences</h3>
+                        <p>Multi-Unit Complex</p>
+                    </div>
+                </div>
+                <div class="project-card" data-category="residential">
+                    <img src="https://i.postimg.cc/VvqQ6QPf/Custom-Design-Home-image-7.jpg" alt="Custom Residential Home" class="project-img">
+                    <div class="project-overlay">
+                        <h3>Coastal Retreat</h3>
+                        <p>Custom Home</p>
+                    </div>
+                </div>
+                <div class="project-card" data-category="dual">
+                    <img src="https://i.postimg.cc/0jqFhWMG/dual-occupancy-image-4.jpg" alt="Dual Occupancy House" class="project-img">
+                    <div class="project-overlay">
+                        <h3>Heritage Dual Occupancy</h3>
+                        <p>Historic Property</p>
+                    </div>
+                </div>
+                <div class="project-card" data-category="residential">
+                    <img src="https://i.postimg.cc/GhLSYskk/Custom-Design-Home-image-5.jpg" alt="Modern Family Home" class="project-img">
+                    <div class="project-overlay">
+                        <h3>Family Residence</h3>
+                        <p>Modern Design</p>
+                    </div>
+                </div>
+                <div class="project-card" data-category="multi-unit">
+                    <img src="https://i.postimg.cc/zBkFX02T/multi-unit-design-image-2.jpg" alt="Luxury Apartment Building" class="project-img">
+                    <div class="project-overlay">
+                        <h3>City Lofts</h3>
+                        <p>Luxury Apartments</p>
+                    </div>
+                </div>
+                <div class="project-card" data-category="dual">
+                    <img src="https://i.postimg.cc/ZK4XcQhy/dual-occupancy-image-3.jpg" alt="Modern Dual Occupancy" class="project-img">
+                    <div class="project-overlay">
+                        <h3>Contemporary Suite</h3>
+                        <p>Dual Occupancy</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>Have a Project in Mind?</h2>
+            <p>Let's discuss how we can bring your vision to life with a customized architectural solution.</p>
+            <a href="#contact" class="btn">Schedule Consultation</a>
+        </div>
+    </section>
+
+    <!-- Blog Section -->
+    <section id="blog">
+        <div class="container">
+            <div class="section-header">
+                <h2>Design Insights</h2>
+                <p>Thoughts, trends, and perspectives on modern architecture and design</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <h3>Sustainable Design</h3>
+                    <p>Exploring eco-friendly materials and energy-efficient strategies for contemporary homes.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Urban Living</h3>
+                    <p>The evolution of multi-unit housing and community-focused design approaches.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Interior Harmony</h3>
+                    <p>Creating seamless transitions between indoor and outdoor living spaces.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="container">
+            <div class="section-header">
+                <h2>Get In Touch</h2>
+                <p>We're ready to discuss your project. Reach out to schedule a consultation.</p>
+            </div>
+            <div class="contact-form">
+                <form id="contact-form">
+                    <div class="form-group">
+                        <label for="c-name">Full Name</label>
+                        <input type="text" id="c-name" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="c-email">Email Address</label>
+                        <input type="email" id="c-email" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="c-phone">Phone Number</label>
+                        <input type="tel" id="c-phone" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label for="c-project">Project Type</label>
+                        <select id="c-project" class="form-control">
+                            <option value="">Select Project Type</option>
+                            <option value="residential">Residential</option>
+                            <option value="commercial">Commercial</option>
+                            <option value="renovation">Renovation</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="c-message">Your Vision</label>
+                        <textarea id="c-message" class="form-control" rows="5" required></textarea>
+                    </div>
+                    <button type="submit" class="btn">Request Consultation</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="#" class="logo">
+                        <img src="https://i.postimg.cc/0ydRxqd7/Archiline-LOGO-white-removebg-preview-(1).png" style="height:45px; width:115px;" alt="Archiline Logo">
+                    </a>
+                    <p style="line-height: 1.6;">Creating meaningful spaces that inspire and endure through thoughtful architectural design.</p>
+                </div>
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#projects">Projects</a></li>
+                        <li><a href="#blog">Blog</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Services</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Residential Design</a></li>
+                        <li><a href="#">Commercial Spaces</a></li>
+                        <li><a href="#">Renovations</a></li>
+                        <li><a href="#">Space Planning</a></li>
+                        <li><a href="#">Sustainable Design</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Contact Us</h3>
+                    <ul class="footer-links">
+                        <li>123 Design Avenue</li>
+                        <li>Vancouver, BC</li>
+                        <li>info@archiline.studio</li>
+                        <li>(604) 555-0123</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; <span class="copyright">2026 Archiline Studio</span>. All rights reserved Developed By Zannatul.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Header scroll effect
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('.header');
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Project filter functionality
+        document.querySelectorAll('.filter-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const filter = this.getAttribute('data-filter');
+                
+                // Update active class
+                document.querySelectorAll('.filter-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                this.classList.add('active');
+                
+                // Filter projects
+                document.querySelectorAll('.project-card').forEach(project => {
+                    if (filter === 'all' || project.getAttribute('data-category') === filter) {
+                        project.style.display = 'block';
+                    } else {
+                        project.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Form submissions
+        const forms = document.querySelectorAll('form');
+        forms.forEach(form => {
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                alert('Thank you for your submission! Our team will contact you shortly.');
+                form.reset();
+            });
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    window.scrollTo({
+                        top: target.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
